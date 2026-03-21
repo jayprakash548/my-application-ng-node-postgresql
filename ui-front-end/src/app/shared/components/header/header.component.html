@@ -1,0 +1,27 @@
+<header class="header">
+    <div class="header-container">
+        <div class="logo-section">
+            <h1 class="logo">Expense Tracker</h1>
+        </div>
+
+        <nav class="navbar">
+            <ul class="nav-menu">
+                @for (item of navItems(); track item.route) {
+                <li class="nav-item">
+                    <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }"
+                        class="nav-link">
+                        @if (item.icon) {
+                        <i [class]="'pi ' + item.icon"></i>
+                        }
+                        <span class="nav-label">{{ item.label }}</span>
+                    </a>
+                </li>
+                }
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Additional header actions can be added here -->
+        </div>
+    </div>
+</header>
